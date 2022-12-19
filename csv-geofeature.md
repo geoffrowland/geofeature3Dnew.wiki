@@ -20,7 +20,7 @@ It is generally acceptable to include "discouraged" fields if there are also rec
 In designing this specification, we have tried to balance these goals:
 
 * Maximising the chance that existing CSV files may accidentally conform, correctly.
-* Allowing motivated dataset publishers to be very precise about the exact boundaries their data relates to.
+* Allowing motivated dataset publishers to be very precise about their data.
 * Making column names guessable without consulting the specification.
 * Encouraging the production of datasets which are easy to use by consumers who are unaware of this specification.
 * Aligning with attribute names already used by authorities.
