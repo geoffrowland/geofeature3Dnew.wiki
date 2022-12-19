@@ -12,8 +12,7 @@ Datasets with line feature or explicit polygons (instead of references to standa
 * **Accepted**: A field name which is reasonably reusable. Generally supported by TerriaJS.
 * **Discouraged**: A field name which is ambiguous or not intuitive to a wide audience, but may be commonly used due to existing software. Possibly supported by TerriaJS but may be discontinued.
 
-It is generally acceptable to include "discouraged" fields if there are also recommended or accepted fields as the recommended or accepted fields will be used.
-
+It is generally acceptable to include "discouraged" fields if there are also recommended or accepted fields as the recommended or accepted fields will be used in preference.
 
 ### Goals
 
@@ -64,8 +63,7 @@ To encode individual points with a latitude and longitude, two fields are requir
 * combined format: `(-37.8, 144.9)`; 
 * GeoJSON
 
-Locations SHOULD be given in the WGS84 datum ([EPSG:4326](http://spatialreference.org/ref/epsg/4326/)). The datum chosen SHOULD be indicated in the metadata for the dataset. (There is currently no standard for this.)
-
+Locations SHOULD be given in the WGS84 datum ([EPSG:4326](http://spatialreference.org/ref/epsg/4326/)).
 ## Dates and times
 
 An optional `date` field MAY be used to indicate a date (and, optionally) time associated with a row. 
