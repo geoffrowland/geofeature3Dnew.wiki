@@ -1,4 +1,4 @@
-##  csv-geofeature 1.5
+##  csv-geofeature 0.1
 
 **csv-geofeature** is a specification for publishing **point** geospatial data in CSV format to open data portals. Datasets in this format are supported by [TerriaJS](https://github.com/terriajs/terriajs) (and hence the [GeoFeature](http://nationalmap.gov.au/)) and are intended to be as reusable as possible.
 
