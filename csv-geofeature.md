@@ -1,6 +1,6 @@
-##  csv-geo-au 1.5
+##  csv-geofeature 1.5
 
-**csv-geo-au** is a specification for publishing **point** or **region-mapped** Australian geospatial data in CSV format to data.gov.au and other open data portals. Datasets in this format are supported by [TerriaJS](https://github.com/terriajs/terriajs) (and hence the [National Map](http://nationalmap.gov.au/)) and are intended to be as reusable as possible. A `State` column in a CSV file with a resource format of `csv-geo-au` can unambiguously be understood to refer to an Australian state, for example.
+**csv-geofeature** is a specification for publishing **point** geospatial data in CSV format to open data portals. Datasets in this format are supported by [TerriaJS](https://github.com/terriajs/terriajs) (and hence the [GeoFeature](http://nationalmap.gov.au/)) and are intended to be as reusable as possible.
 
 Datasets with line feature or explicit polygons (instead of references to standard polygon boundaries) are not covered by this standard, and should be provided as GeoJSON.
 
@@ -8,11 +8,11 @@ Datasets with line feature or explicit polygons (instead of references to standa
 
 ### Terminology
 
-* **Recommended**: The best field name for maximum reusability. High priority for support in TerriaJS (the software that runs the National Map). Sometimes several options are recommended, depending on your need for precision.
+* **Recommended**: The best field name for maximum reusability. High priority for support in TerriaJS (the software that runs GeoFeature). Sometimes several options are recommended, depending on your need for precision.
 * **Accepted**: A field name which is reasonably reusable. Generally supported by TerriaJS.
 * **Discouraged**: A field name which is ambiguous or not intuitive to a wide audience, but may be commonly used due to existing software. Possibly supported by TerriaJS but may be discontinued.
 
-It is generally acceptable to include "discouraged" fields if there is also recommended or accepted fields as the recommended or accepted fields will be used.
+It is generally acceptable to include "discouraged" fields if there are also recommended or accepted fields as the recommended or accepted fields will be used.
 
 
 ### Goals
@@ -23,7 +23,7 @@ In designing this specification, we have tried to balance these goals:
 * Allowing motivated dataset publishers to be very precise about the exact boundaries their data relates to.
 * Making column names guessable without consulting the specification.
 * Encouraging the production of datasets which are easy to use by consumers who are unaware of this specification.
-* Aligning with attribute names already used by authorities such as the ASGS
+* Aligning with attribute names already used by authorities.
 
 ### General recommendations
 
@@ -37,28 +37,14 @@ The CSV format MUST:
 
 It SHOULD be encoded in UTF-8. Headers are not considered to be case-sensitive.
 
-### Use in data.gov.au
-In data.gov.au and other CKAN-based portals, resources (individual files) that conform to this standard SHOULD be given a resource type of `csv-geo-au`. This is required for National Map to locate and display them. Resources with format set to `csv-geo-au` can also be previewed on data.gov.au like other CSV files.
-
 ### Quick summary
 
-Tables should look like one of these:
-
-    ID,Population,LGA_code_2015,State
-    1,100600,24600,VIC
-
-or
-
-
-    ID,Population,Postcode,State
-    1,28000,3000,VIC
-
-or
+Tables should look like this:
 
     ID,Name,Lat,Lon
     1,Bacchus Marsh Airport,-37.7313,144.4212
 
-EITHER a latitude/longitude pair, OR one or more region fields should be provided.
+A latitude/longitude pair should be provided.
 
 ## Point data (latitude & longitude)
 
@@ -78,7 +64,7 @@ To encode individual points with a latitude and longitude, two fields are requir
 * combined format: `(-37.8, 144.9)`; 
 * GeoJSON
 
-Locations SHOULD be given in the GDA94 datum ([EPSG:4283](http://spatialreference.org/ref/epsg/4283/)), but WGS84 is acceptable ([EPSG:4326](http://spatialreference.org/ref/epsg/4326/)). The difference is [generally less than one metre](http://www.geoproject.com.au/gda.faq.html). The datum chosen SHOULD be indicated in the metadata for the dataset. (There is currently no standard for this.)
+Locations SHOULD be given in the WGS84 datum ([EPSG:4326](http://spatialreference.org/ref/epsg/4326/)). The datum chosen SHOULD be indicated in the metadata for the dataset. (There is currently no standard for this.)
 
 ## LGAs, postcodes and other regions 
 
