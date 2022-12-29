@@ -1,8 +1,8 @@
 ##  csv-geofeature 0.1
 
-**csv-geofeature** is a specification for publishing **point** geospatial data in CSV format to GeoFeature and other open data portals. Datasets in this format are supported by [TerriaJS](https://github.com/terriajs/terriajs) (and hence the [GeoFeature](http://nationalmap.gov.au/)) and are intended to be as reusable as possible.
+**csv-geofeature** is a specification for publishing **point** geospatial data in CSV format to [GeoFeature](http://geofeature.org/) and other open data portals. Datasets in this format are supported by [TerriaJS](https://github.com/terriajs/terriajs) (and hence [GeoFeature](http://geofeature.org/)) and are intended to be as reusable as possible.
 
-Datasets with line feature or explicit polygons  are not covered by this standard, and should be provided as GeoJSON.
+Datasets with line feature or explicit polygons are not covered by this standard, and should be provided as GeoJSON.
 
 **Document Status: initial use. This document will evolve, but it is unlikely that field names currently recommended will become deprecated.**
 
